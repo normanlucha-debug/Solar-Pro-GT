@@ -1,0 +1,31 @@
+SOLAR PRO - APLICACIÓN WEB GRATUITA
+
+CONTENIDO
+- index.html: cotizador actual de SOLAR PRO.
+- manifest.webmanifest: permite ofrecer la instalación como aplicación.
+- sw.js: caché básica para que cargue tras una primera visita con conexión.
+- icon.svg: icono de la aplicación.
+
+PUBLICACIÓN GRATUITA CON GITHUB PAGES
+1. En una computadora, entra a https://github.com y crea una cuenta gratuita o inicia sesión.
+2. Crea un repositorio nuevo. Nombre sugerido: solar-pro.
+3. Selecciona Public (público) y crea el repositorio.
+4. En el repositorio, selecciona Add file > Upload files.
+5. Descomprime este ZIP en tu computadora y sube TODOS los archivos que están dentro de la carpeta solar-pro-web (no subas solamente el ZIP).
+6. Confirma con Commit changes.
+7. Abre Settings > Pages.
+8. En Build and deployment, elige Deploy from a branch.
+9. Selecciona Branch: main y folder: /(root). Guarda.
+10. Espera a que GitHub Pages publique el sitio. La dirección aparecerá en Settings > Pages y normalmente tendrá esta forma: https://TU-USUARIO.github.io/solar-pro/
+
+INSTALAR EN IPHONE
+1. Abre la dirección publicada en Safari.
+2. Toca el botón Compartir.
+3. Selecciona Añadir a pantalla de inicio.
+4. Confirma con Añadir.
+
+NOTAS IMPORTANTES
+- GitHub Pages es alojamiento estático gratuito; la dirección del sitio será pública. No subas información privada de clientes ni respaldos JSON al repositorio.
+- Los datos del cotizador se guardan localmente en el navegador/dispositivo; no se sincronizan automáticamente entre iPhone y computadora.
+- El uso sin conexión requiere que la aplicación se haya abierto al menos una vez con internet y que el navegador conserve la caché.
+- El cotizador es una herramienta de estimación preliminar, no sustituye el diseño eléctrico, la visita técnica ni la validación de protecciones y compatibilidad por un profesional.

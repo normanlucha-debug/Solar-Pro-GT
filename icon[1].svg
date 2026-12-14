@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#082f49"/>
+<circle cx="256" cy="170" r="72" fill="#f59e0b"/>
+<g stroke="#f59e0b" stroke-width="18" stroke-linecap="round">
+<path d="M256 55v-28M256 313v-28M141 170h-28M399 170h-28M175 89l-20-20M357 271l-20-20M337 89l20-20M155 271l20-20"/>
+</g>
+<path d="M90 330h332l-34 112H124z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="12"/>
+<path d="M201 330l-18 112M311 330l18 112M102 385h308" stroke="#075985" stroke-width="10"/>
+<text x="256" y="490" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle" fill="#fff">SOLAR PRO</text>
+</svg>

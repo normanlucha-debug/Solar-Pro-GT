@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082f49">
+<meta name="description" content="Cotizador profesional de sistemas solares SOLAR PRO, Petén, Guatemala.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOLAR PRO">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>SOLAR PRO | Sistema profesional de cotización</title>
+<style>
+:root{--navy:#082f49;--blue:#0369a1;--cyan:#0ea5e9;--gold:#f59e0b;--ink:#172b3a;--muted:#64748b;--line:#dbe5ec;--bg:#f3f7fa;--white:#fff;--green:#047857;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#082f49,#075985);color:white;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border-radius:14px;background:#fff;color:#075985;display:grid;place-items:center;font-size:26px;font-weight:900}.brand h1{font-size:21px;margin:0;letter-spacing:.7px}.brand p{margin:3px 0 0;color:#c9e8f7;font-size:12px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--gold);color:#fff}.secondary{background:#e0f2fe;color:#075985}.darkbtn{background:#fff;color:var(--navy)}.danger{background:#fee2e2;color:#991b1b}
+main{max-width:1180px;margin:22px auto;padding:0 16px 45px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:17px}.intro h2{margin:0;font-size:23px}.intro p{color:var(--muted);margin:5px 0 0;font-size:13px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:9px;margin-bottom:13px}.tab{background:#e2e8f0;color:#334155;white-space:nowrap}.tab.active{background:var(--navy);color:#fff}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 18px #0f172a08}.panel.active{display:block}.section-title{display:flex;align-items:center;gap:9px;margin:0 0 16px;font-size:16px;color:var(--navy)}.section-title span{width:27px;height:27px;border-radius:8px;background:#e0f2fe;display:grid;place-items:center;color:var(--blue);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;font:inherit;font-size:14px;color:var(--ink);background:#fff}input:focus,select:focus,textarea:focus{outline:2px solid #bae6fd;border-color:#0284c7}.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}.subhead{font-size:13px;font-weight:800;color:#075985;margin:19px 0 11px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.notice{padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#854d0e;font-size:12px;line-height:1.5;margin:13px 0}.notice.blue{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}.notice.red{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.actions button{width:auto}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.metric{background:#f0f9ff;border:1px solid #dbeafe;border-radius:11px;padding:13px}.metric small{display:block;color:#64748b;font-size:11px}.metric strong{display:block;font-size:21px;color:#075985;margin-top:5px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:#475569;font-size:11px;text-transform:uppercase}td:last-child,th:last-child{text-align:right}.total{font-size:19px;font-weight:900;color:var(--green)}
+#quote{display:none;background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}#quote.show{display:block}.quote-head{display:flex;justify-content:space-between;gap:15px;border-bottom:3px solid var(--blue);padding-bottom:14px}.quote-brand{font-size:23px;font-weight:900;color:var(--navy)}.quote-brand small{display:block;font-size:10px;letter-spacing:1px;color:var(--blue)}.quote-meta{text-align:right;font-size:12px;color:var(--muted)}.quote-box{background:#f8fafc;padding:12px;border-radius:8px;margin:15px 0;font-size:13px}.quote-section{margin-top:17px}.quote-section h3{font-size:12px;color:#0369a1;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:6px}.quote-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:13px}.quote-row strong{text-align:right}.quote-total{font-size:17px;color:var(--green);font-weight:900}.foot{font-size:10px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+.hidden{display:none!important}.muted{color:var(--muted)}.tag{display:inline-block;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}
+@media(max-width:700px){header{padding:17px}.grid,.grid.three{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.quote-head{flex-direction:column}.quote-meta{text-align:left}main{margin-top:15px}}
+@media print{body{background:#fff}header,.intro,.tabs,.panel,.no-print{display:none!important}main{margin:0;padding:0;max-width:none}#quote{display:block!important;border:0;margin:0;padding:8px;box-shadow:none}.quote-head{break-inside:avoid}button{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brand-mark">☀</div><div><h1>SOLAR PRO</h1><p>ENERGÍA RENOVABLE PARA TU HOGAR Y NEGOCIO</p></div></div>
+ <div class="header-actions"><button class="darkbtn" onclick="window.print()">Imprimir / Guardar PDF</button><button class="secondary" onclick="exportBackup()">Exportar respaldo</button></div>
+</header>
+<main>
+ <div class="intro"><div><h2>Cotizador profesional</h2><p>Dimensionamiento preliminar, costos editables y propuesta comercial.</p></div><span class="tag">VERSIÓN INICIAL 1.0</span></div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="cliente">1. Cliente y empresa</button><button class="tab" data-tab="sistema">2. Sistema solar</button><button class="tab" data-tab="costos">3. Costos y precios</button><button class="tab" data-tab="resultado">4. Cotización</button>
+ </nav>
+ <section class="panel active" id="cliente">
+  <h3 class="section-title"><span>1</span> Datos de la empresa y del cliente</h3>
+  <div class="grid">
+   <div class="field"><label>Empresa</label><input id="empresa" value="SOLAR PRO"></div>
+   <div class="field"><label>Teléfono / WhatsApp</label><input id="telefono" value="+502 3430-9939"></div>
+   <div class="field"><label>Correo</label><input id="correo" value="solarpro0924@gmail.com"></div>
+   <div class="field"><label>Ubicación de la empresa</label><input id="ubicacion" value="Petén, Guatemala"></div>
+   <div class="field"><label>Nombre del cliente</label><input id="clienteNombre" placeholder="Nombre completo"></div>
+   <div class="field"><label>Teléfono del cliente</label><input id="clienteTelefono" placeholder="Número de contacto"></div>
+   <div class="field"><label>Ubicación del proyecto</label><input id="proyectoUbicacion" placeholder="Municipio, departamento"></div>
+   <div class="field"><label>Fecha de cotización</label><input type="date" id="fecha"></div>
+   <div class="field"><label>Número de cotización</label><input id="numero" value="SP-0001"></div>
+   <div class="field"><label>Validez de oferta (días)</label><input type="number" id="validez" value="15" min="1"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="go('sistema')">Continuar al sistema →</button></div>
+ </section>
+ <section class="panel" id="sistema">
+  <h3 class="section-title"><span>2</span> Consumo y dimensionamiento preliminar</h3>
+  <div class="grid three">
+   <div class="field"><label>Consumo mensual (kWh)</label><input type="number" id="consumo" min="1" step=".1" value="300"></div>
+   <div class="field"><label>Porcentaje de consumo a cubrir (%)</label><input type="number" id="cobertura" min="1" max="100" value="95"></div>
+   <div class="field"><label>Horas solares pico (HSP)</label><input type="number" id="hsp" min=".1" step=".1" value="5.2"><div class="hint">Ajustar según ubicación, orientación, sombras y fuente técnica.</div></div>
+   <div class="field"><label>Rendimiento global estimado (%)</label><input type="number" id="rendimiento" min="1" max="100" value="82"></div>
+   <div class="field"><label>Tipo de sistema</label><select id="tipo" onchange="toggleBattery()"><option value="ongrid">Interconectado a red (sin baterías)</option><option value="hibrido">Híbrido (con baterías)</option><option value="offgrid">Aislado / autónomo</option></select></div>
+   <div class="field"><label>Voltaje nominal AC</label><select id="voltaje"><option value="120">120 V</option><option value="220" selected>220 V</option><option value="240">240 V</option></select></div>
+  </div>
+  <div class="subhead">Paneles e inversor</div>
+  <div class="grid three">
+   <div class="field"><label>Panel solar</label><select id="panel"><option value="550">Canadian Solar 550 W</option><option value="580">JA Solar 580 W</option><option value="600" selected>Jinko Solar 600 W</option><option value="650">Trina Solar 650 W</option><option value="custom">Personalizado</option></select></div>
+   <div class="field"><label>Potencia panel personalizado (W)</label><input type="number" id="panelCustom" value="600" min="1"></div>
+   <div class="field"><label>Inversor seleccionado</label><select id="inversor"><option value="5">Growatt 5 kW</option><option value="6">Deye 6 kW</option><option value="8">Growatt / Deye 8 kW</option><option value="10">Inversor 10 kW</option><option value="custom">Personalizado</option></select></div>
+   <div class="field"><label>Potencia inversor personalizado (kW)</label><input type="number" id="invCustom" value="5" min=".1" step=".1"></div>
+   <div class="field"><label>Estructura de montaje</label><select id="estructura"><option>Techo de lámina / metálico</option><option>Techo de losa / concreto</option><option>Estructura sobre suelo / terreno</option></select></div>
+   <div class="field"><label>Condición del sitio</label><select id="sitio"><option>Por inspeccionar</option><option>Sin sombras conocidas</option><option>Con sombras parciales</option><option>Requiere evaluación estructural</option></select></div>
+  </div>
+  <div id="batteryFields" class="hidden">
+   <div class="subhead">Banco de baterías</div>
+   <div class="grid three">
+    <div class="field"><label>Días de autonomía</label><input type="number" id="dias" value="1" min="1" max="7"></div>
+    <div class="field"><label>Profundidad de descarga (%)</label><input type="number" id="dod" value="80" min="1" max="100"></div>
+    <div class="field"><label>Capacidad nominal por batería (kWh)</label><input type="number" id="batKwh" value="5.12" min=".1" step=".01"></div>
+   </div>
+  </div>
+  <div class="notice">Este dimensionamiento es preliminar. Antes de comprar o instalar se deben verificar ficha técnica, tensión, corriente, MPPT, relación DC/AC, configuración de strings, temperatura, sombras, puesta a tierra y normativa aplicable.</div>
+  <div class="actions"><button class="secondary" onclick="go('cliente')">← Atrás</button><button class="primary" onclick="go('costos')">Continuar a costos →</button></div>
+ </section>
+ <section class="panel" id="costos">
+  <h3 class="section-title"><span>3</span> Catálogo de costos y condiciones comerciales</h3>
+  <div class="notice blue">Ingresa tus costos reales de compra en quetzales. Los campos comienzan en cero para evitar inventar precios de mercado. Puedes modificarlos en cada cotización.</div>
+  <div class="grid three">
+   <div class="field"><label>Precio de cada panel (Q)</label><input type="number" id="precioPanel" min="0" value="0"></div>
+   <div class="field"><label>Precio del inversor (Q)</label><input type="number" id="precioInversor" min="0" value="0"></div>
+   <div class="field"><label>Precio de cada batería (Q)</label><input type="number" id="precioBateria" min="0" value="0"></div>
+   <div class="field"><label>Estructura y montaje (Q)</label><input type="number" id="precioEstructura" min="0" value="0"></div>
+   <div class="field"><label>Cableado y protecciones (Q)</label><input type="number" id="precioProtecciones" min="0" value="0"></div>
+   <div class="field"><label>Mano de obra (Q)</label><input type="number" id="manoObra" min="0" value="0"></div>
+   <div class="field"><label>Transporte y viáticos (Q)</label><input type="number" id="transporte" min="0" value="0"></div>
+   <div class="field"><label>Otros costos (Q)</label><input type="number" id="otros" min="0" value="0"></div>
+   <div class="field"><label>Margen comercial (%)</label><input type="number" id="margen" min="0" max="300" value="20"></div>
+   <div class="field"><label>Tarifa de energía (Q/kWh)</label><input type="number" id="tarifa" min="0" step=".01" value="1.85"></div>
+   <div class="field"><label>Forma de pago</label><input id="pago" value="50% anticipo, 40% contra entrega de equipos y 10% al finalizar."></div>
+   <div class="field"><label>Garantía / observaciones</label><input id="garantia" value="Según garantía oficial de cada fabricante y contrato de instalación."></div>
+  </div>
+  <div class="notice red">No uses garantías genéricas sin confirmar las condiciones escritas del fabricante y del instalador. El precio final debe contemplar impuestos, permisos, adecuaciones y cualquier costo adicional aplicable.</div>
+  <div class="actions"><button class="secondary" onclick="go('sistema')">← Atrás</button><button class="primary" onclick="calculate()">Calcular y generar cotización</button></div>
+ </section>
+ <section class="panel" id="resultado">
+  <h3 class="section-title"><span>4</span> Resumen del cálculo</h3>
+  <div id="summary"><p class="muted">Completa los datos y selecciona “Calcular y generar cotización”.</p></div>
+  <div class="actions"><button class="secondary" onclick="go('costos')">← Editar costos</button><button class="primary" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+ </section>
+ <section id="quote">
+  <div class="quote-head"><div class="quote-brand" id="qEmpresa">SOLAR PRO<small>ENERGÍA RENOVABLE PARA TU HOGAR Y NEGOCIO</small></div><div class="quote-meta" id="qMeta"></div></div>
+  <div class="quote-box" id="qCliente"></div>
+  <div class="quote-section"><h3>Resumen técnico preliminar</h3><div id="qTecnico"></div></div>
+  <div class="quote-section"><h3>Desglose de inversión</h3><div id="qCostos"></div><div class="quote-row"><strong>Precio total de la propuesta</strong><span class="quote-total" id="qTotal"></span></div></div>
+  <div class="quote-section"><h3>Indicadores económicos estimados</h3><div id="qEconomia"></div></div>
+  <div class="quote-box"><strong>Condiciones comerciales:</strong><p id="qPago"></p><strong>Garantías y observaciones:</strong><p id="qGarantia"></p><strong>Validez:</strong><p id="qValidez"></p></div>
+  <div class="notice">La propuesta está sujeta a visita técnica, revisión del recibo eléctrico, evaluación de estructura y sombras, verificación de compatibilidad de equipos y aprobación de las condiciones de conexión que correspondan. Los ahorros y el retorno son estimaciones, no garantías de resultados.</div>
+  <div class="foot" id="qFooter"></div>
+ </section>
+ <p class="hint no-print" style="text-align:center;margin-top:20px">Los datos se guardan en este navegador cuando el almacenamiento local está disponible. Exporta un respaldo para conservar una copia.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const money=n=>'Q '+Number(n||0).toLocaleString('es-GT',{minimumFractionDigits:2,maximumFractionDigits:2});
+function setDate(){if(!$('fecha').value)$('fecha').value=new Date().toISOString().slice(0,10)}
+setDate();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function go(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='resultado'&&!lastCalc) $('summary').innerHTML='<p class="muted">Completa los datos y calcula la propuesta.</p>';window.scrollTo({top:0,behavior:'smooth'})}
+function toggleBattery(){$('batteryFields').classList.toggle('hidden',$('tipo').value==='ongrid')}
+$('tipo').addEventListener('change',toggleBattery);
+let lastCalc=null;
+function val(id){return $(id).value.trim()}
+function row(label,value){return `<div class="quote-row"><span>${label}</span><strong>${value}</strong></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calculate(){
+ const monthly=num('consumo'),cover=num('cobertura'),hsp=num('hsp'),eff=num('rendimiento')/100;
+ if(monthly<=0||cover<=0||cover>100||hsp<=0||eff<=0||eff>1){alert('Revisa consumo, cobertura, HSP y rendimiento.');return}
+ const panelW=$('panel').value==='custom'?num('panelCustom'):Number($('panel').value);
+ const inverterKw=$('inversor').value==='custom'?num('invCustom'):Number($('inversor').value);
+ if(panelW<=0||inverterKw<=0){alert('Ingresa una potencia válida para panel e inversor.');return}
+ const type=val('tipo'), daily=monthly*(cover/100)/30, requiredKw=daily/(hsp*eff), panels=Math.ceil(requiredKw*1000/panelW), dcKw=panels*panelW/1000;
+ let batteries=0, batteryKwh=0;
+ if(type!=='ongrid'){const days=Math.max(1,num('dias')),dod=num('dod')/100,unit=num('batKwh');if(dod<=0||dod>1||unit<=0){alert('Revisa autonomía, profundidad de descarga y capacidad de batería.');return}batteryKwh=daily*days/dod;batteries=Math.ceil(batteryKwh/unit)}
+ const costs=[
+ ['Paneles solares',panels*num('precioPanel')],
+ ['Inversor',num('precioInversor')],
+ ...(type!=='ongrid'?[['Banco de baterías',batteries*num('precioBateria')]]:[]),
+ ['Estructura y montaje',num('precioEstructura')],
+ ['Cableado y protecciones',num('precioProtecciones')],
+ ['Mano de obra',num('manoObra')],
+ ['Transporte y viáticos',num('transporte')],
+ ['Otros costos',num('otros')]
+ ];
+ const base=costs.reduce((s,x)=>s+x[1],0),margin=num('margen')/100,total=base*(1+margin),monthlySaving=daily*30*num('tarifa'),annualSaving=monthlySaving*12,roi=annualSaving>0&&total>0?total/annualSaving:null;
+ const warnings=[];
+ if(dcKw>inverterKw*1.3)warnings.push('La potencia DC supera 1.30 veces la potencia nominal AC del inversor. Verifica el rango permitido por el fabricante.');
+ if(dcKw<inverterKw*.5)warnings.push('La potencia del campo FV es baja respecto al inversor seleccionado. Revisa el diseño.');
+ if(type==='offgrid')warnings.push('Para un sistema aislado debe comprobarse el perfil horario de cargas, potencia de arranque, cargas críticas y días reales de autonomía.');
+ lastCalc={monthly,cover,hsp,eff,panelW,inverterKw,type,daily,requiredKw,panels,dcKw,batteries,batteryKwh,costs,base,margin,total,monthlySaving,annualSaving,roi,warnings};
+ $('summary').innerHTML=`<div class="metric-grid"><div class="metric"><small>Paneles calculados</small><strong>${panels}</strong></div><div class="metric"><small>Potencia FV</small><strong>${dcKw.toFixed(2)} kWp</strong></div><div class="metric"><small>Inversor elegido</small><strong>${inverterKw} kW</strong></div><div class="metric"><small>Precio propuesto</small><strong>${money(total)}</strong></div></div>${warnings.map(w=>`<div class="notice red">${escapeHtml(w)}</div>`).join('')}<div class="notice blue">Estimación de producción/consumo cubierta: ${daily.toFixed(2)} kWh/día. Ahorro teórico: ${money(monthlySaving)} al mes, sujeto a tarifa, perfil de consumo, regulación, producción real y cargos de la factura.</div>`;
+ buildQuote();go('resultado');$('quote').classList.add('show');
+ saveDraft();
+}
+function buildQuote(){
+ const c=lastCalc;if(!c)return;
+ $('qEmpresa').innerHTML=`${escapeHtml(val('empresa')||'SOLAR PRO')}<small>ENERGÍA RENOVABLE PARA TU HOGAR Y NEGOCIO</small>`;
+ $('qMeta').innerHTML=`COTIZACIÓN: ${escapeHtml(val('numero'))}<br>Fecha: ${escapeHtml(val('fecha'))}<br>${escapeHtml(val('telefono'))}<br>${escapeHtml(val('correo'))}`;
+ $('qCliente').innerHTML=`<strong>Cliente:</strong> ${escapeHtml(val('clienteNombre')||'No especificado')}<br><strong>Teléfono:</strong> ${escapeHtml(val('clienteTelefono')||'No especificado')}<br><strong>Proyecto:</strong> ${escapeHtml(val('proyectoUbicacion')||'No especificado')}<br><strong>Tipo:</strong> ${c.type==='ongrid'?'Interconectado a red':c.type==='hibrido'?'Híbrido':'Aislado / autónomo'}`;
+ $('qTecnico').innerHTML=row('Consumo mensual ingresado',c.monthly+' kWh')+row('Cobertura objetivo',c.cover+'%')+row('Energía diaria objetivo',c.daily.toFixed(2)+' kWh/día')+row('HSP / rendimiento',c.hsp+' / '+(c.eff*100).toFixed(0)+'%')+row('Módulos solares',c.panels+' paneles de '+c.panelW+' W')+row('Potencia FV instalada',c.dcKw.toFixed(2)+' kWp')+row('Inversor seleccionado',c.inverterKw+' kW')+(c.type!=='ongrid'?row('Baterías estimadas',c.batteries+' unidades; capacidad nominal total '+(c.batteries*num('batKwh')).toFixed(2)+' kWh'):'')+row('Estructura',val('estructura'))+row('Condición del sitio',val('sitio'));
+ $('qCostos').innerHTML=c.costs.map(x=>row(escapeHtml(x[0]),money(x[1]))).join('')+row('Costo directo total',money(c.base))+row('Margen comercial',money(c.base*c.margin));
+ $('qTotal').textContent=money(c.total);
+ $('qEconomia').innerHTML=row('Ahorro mensual teórico',money(c.monthlySaving))+row('Ahorro anual teórico',money(c.annualSaving))+row('Retorno simple estimado',c.roi===null?'No calculable':c.roi.toFixed(1)+' años');
+ $('qPago').textContent=val('pago');$('qGarantia').textContent=val('garantia');$('qValidez').textContent=(val('validez')||'15')+' días a partir de la fecha de emisión.';
+ $('qFooter').textContent=`${val('empresa')||'SOLAR PRO'} | ${val('ubicacion')} | ${val('telefono')} | Propuesta comercial sujeta a validación técnica en sitio.`;
+}
+function saveDraft(){try{const data={};document.querySelectorAll('input,select').forEach(e=>{if(e.id)data[e.id]=e.value});localStorage.setItem('solarproDraft',JSON.stringify(data))}catch(e){}}
+function exportBackup(){const data={};document.querySelectorAll('input,select').forEach(e=>{if(e.id)data[e.id]=e.value});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_solar_pro.json';a.click();URL.revokeObjectURL(a.href)}
+try{const saved=JSON.parse(localStorage.getItem('solarproDraft')||'{}');Object.entries(saved).forEach(([k,v])=>{if($(k)&&k!=='fecha')$(k).value=v});toggleBattery()}catch(e){}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',saveDraft));
+</script>
+<script>
+// Registro de funcionamiento instalable y caché para uso posterior.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
