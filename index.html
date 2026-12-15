@@ -31,7 +31,7 @@
       padding-bottom: 40px;
     }
 
-    /* BARRA SUPERIOR DE NAVEGACIÓN */
+    /* BARRA SUPERIOR DE NAVEGACION */
     .navbar {
       background-color: var(--navy-dark);
       color: #ffffff;
@@ -164,7 +164,7 @@
       background-color: #b91c1c;
     }
 
-    /* CONTENEDOR DE PANELES DE CONFIGURACIÓN */
+    /* CONTENEDOR PRINCIPAL */
     .app-container {
       max-width: 1150px;
       margin: 20px auto;
@@ -305,7 +305,7 @@
       line-height: 1.45;
     }
 
-    /* TABLA DEL CATÁLOGO */
+    /* TABLA DEL CATALOGO */
     .catalog-table {
       width: 100%;
       border-collapse: collapse;
@@ -333,7 +333,7 @@
     }
 
     /* =====================================================================
-       DISEÑO FORMAL DE COTIZACIÓN (EXACTAMENTE IGUAL AL PDF OFICIO)
+       DISENO FORMAL DE COTIZACION (HOJA TAMANO OFICIO 8.5in x 13in)
        ===================================================================== */
     .preview-toolbar {
       max-width: 8.5in;
@@ -453,7 +453,7 @@
       flex-direction: column;
     }
 
-    /* Resumen técnico */
+    /* Resumen tecnico */
     .summary-box {
       background-color: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -508,7 +508,7 @@
       flex: 1;
     }
 
-    /* Títulos de sección */
+    /* Titulos de seccion */
     .section-title {
       font-size: 10.5pt;
       font-weight: 800;
@@ -589,7 +589,7 @@
       padding: 4px !important;
     }
 
-    /* Barra Inversión Total */
+    /* Barra Inversion Total */
     .total-bar-container {
       width: 100%;
       display: flex;
@@ -616,7 +616,7 @@
       color: var(--gold);
     }
 
-    /* Sección 2: Tarjetas en dos columnas */
+    /* Seccion 2: Tarjetas en dos columnas */
     .two-col-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -670,7 +670,7 @@
       line-height: 1.15;
     }
 
-    /* Pie de página */
+    /* Pie de pagina */
     .footer {
       text-align: center;
       padding-top: 10px;
@@ -708,7 +708,7 @@
       box-shadow: 0 0 0 1px var(--amber);
     }
 
-    /* IMPRESIÓN / GUARDAR PDF EN UNA SOLA HOJA OFICIO */
+    /* IMPRESION / GUARDAR PDF EN UNA SOLA HOJA OFICIO */
     @media print {
       @page {
         size: 8.5in 13in;
@@ -758,7 +758,7 @@
 </head>
 <body>
 
-  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <!-- BARRA DE NAVEGACION PRINCIPAL -->
   <nav class="navbar">
     <div class="nav-brand">
       <span class="nav-brand-badge">SOLAR PRO</span>
@@ -783,9 +783,7 @@
 
   <div class="app-container">
 
-    <!-- =========================================================
-         PESTAÑA 1: CALCULADORA DE DIMENSIONAMIENTO SOLAR
-         ========================================================= -->
+    <!-- PESTANA 1: CALCULADORA DE DIMENSIONAMIENTO SOLAR -->
     <section id="tab-calculadora" class="panel-section active">
       <div class="card">
         <div class="card-title">Datos del Cliente y Consumo Energético</div>
@@ -843,7 +841,7 @@
         </div>
       </div>
 
-      <!-- SELECCIÓN DE EQUIPOS DEL CATÁLOGO -->
+      <!-- SELECCION DE EQUIPOS DEL CATALOGO -->
       <div class="card">
         <div class="card-title">
           <span>Selección de Equipos y Ajustes Manuales</span>
@@ -881,7 +879,7 @@
           </div>
         </div>
 
-        <!-- INDICADORES TÉCNICOS Y FINANCIEROS -->
+        <!-- INDICADORES TECNICOS Y FINANCIEROS -->
         <div class="kpi-grid">
           <div class="kpi-box">
             <div class="kpi-label">Potencia Fotovoltaica</div>
@@ -895,7 +893,7 @@
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Protección y Cableado</div>
-            <div class="kpi-value" id="kpiCable">Cal. #10 AWG / #2 AWG</div>
+            <div class="kpi-value" id="kpiCable">PV #10 AWG | Cal. #2/0 AWG</div>
             <div class="kpi-sub" id="kpiBreaker">Breaker Bat: 250A DC</div>
           </div>
           <div class="kpi-box highlight">
@@ -915,9 +913,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         PESTAÑA 2: VISTA PREVIA DE COTIZACIÓN FORMAL (PLANTILLA OFICIO)
-         ========================================================= -->
+    <!-- PESTANA 2: VISTA PREVIA DE COTIZACION FORMAL (PLANTILLA OFICIO) -->
     <section id="tab-cotizacion" class="panel-section">
       <div class="preview-toolbar">
         <div>💡 <strong>Cotización Formal Lista:</strong> Haz clic sobre cualquier texto o precio en la hoja para editarlo directamente antes de imprimir o guardar PDF.</div>
@@ -927,7 +923,7 @@
         </div>
       </div>
 
-      <!-- HOJA TAMAÑO OFICIO EXACTA -->
+      <!-- HOJA TAMANO OFICIO EXACTA -->
       <div class="page-sheet" id="cotizacionSheet">
         <!-- ENCABEZADO -->
         <div class="header">
@@ -977,7 +973,7 @@
         </div>
 
         <div class="sheet-body">
-          <!-- RESUMEN TÉCNICO -->
+          <!-- RESUMEN TECNICO -->
           <div class="summary-box">
             <div class="summary-grid">
               <div class="summary-row">
@@ -1003,7 +999,7 @@
             </div>
           </div>
 
-          <!-- SECCIÓN 1: TABLA DE DESGLOSE -->
+          <!-- SECCION 1: TABLA DE DESGLOSE -->
           <div class="section-title">1. Desglose de Equipos, Materiales e Instalación</div>
 
           <table class="items-table">
@@ -1019,7 +1015,7 @@
             <tbody id="quoteItemsBody"></tbody>
           </table>
 
-          <!-- INVERSIÓN TOTAL -->
+          <!-- INVERSION TOTAL -->
           <div class="total-bar-container">
             <div class="total-bar">
               <span>INVERSIÓN TOTAL</span>
@@ -1027,7 +1023,7 @@
             </div>
           </div>
 
-          <!-- SECCIÓN 2: ESPECIFICACIONES TÉCNICAS Y CONDICIONES COMERCIALES -->
+          <!-- SECCION 2: ESPECIFICACIONES TECNICAS Y CONDICIONES COMERCIALES -->
           <div class="section-title">2. Especificaciones Técnicas y Condiciones Comerciales</div>
 
           <div class="two-col-grid">
@@ -1050,7 +1046,7 @@
             </div>
           </div>
 
-          <!-- PIE DE PÁGINA -->
+          <!-- PIE DE PAGINA -->
           <div class="footer">
             <div class="footer-brand" contenteditable="true">
               <strong>SOLAR PRO</strong> &bull; Tel. +502 3430-9939 &bull; solarpro0924@gmail.com
@@ -1063,9 +1059,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         PESTAÑA 3: CATÁLOGO CONFIGURABLE DE EQUIPOS Y PRECIOS
-         ========================================================= -->
+    <!-- PESTANA 3: CATALOGO CONFIGURABLE DE EQUIPOS Y PRECIOS -->
     <section id="tab-catalogo" class="panel-section">
       <div class="card">
         <div class="card-title">
@@ -1126,6 +1120,20 @@
   </div>
 
   <script>
+    // Desregistrar cualquier Service Worker previo (sw.js) para evitar cache vieja en GitHub Pages
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (let registration of registrations) {
+          registration.unregister();
+        }
+      });
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          for (let name of names) caches.delete(name);
+        });
+      }
+    }
+
     const CATALOGO_DEFAULT = {
       paneles: [
         { id: 'p630', nombre: 'Panel Solar Monocristalino de 630 W', watts: 630, precio: 1200 },
@@ -1189,7 +1197,6 @@
       const qtyP = parseInt(document.getElementById('qtyPanel').value) || 0;
       const qtyB = parseInt(document.getElementById('qtyBateria').value) || 0;
 
-      // Ajustar estructura y accesorios sugeridos según tamaño
       document.getElementById('precioEstructura').value = Math.max(4500, qtyP * 650);
       document.getElementById('precioAccesorios').value = Math.max(6500, Math.round((qtyP * 400 + qtyB * 1100) / 50) * 50);
 
@@ -1216,13 +1223,11 @@
       const idxPanel = parseInt(document.getElementById('selPanel').value) || 0;
       const panel = catalogo.paneles[idxPanel] || catalogo.paneles[0];
 
-      // Energía diaria requerida (con factor de eficiencia 0.80)
       const kwhDia = kwhMes / 30;
       const kwpRequerido = kwhDia / (hsp * 0.80);
       const numPaneles = Math.max(4, Math.ceil((kwpRequerido * 1000) / panel.watts));
       document.getElementById('qtyPanel').value = numPaneles;
 
-      // Baterías requeridas (profundidad descarga 85%)
       const idxBat = parseInt(document.getElementById('selBateria').value) || 0;
       const bat = catalogo.baterias[idxBat] || catalogo.baterias[0];
       if (tipo === 'ongrid') {
@@ -1233,7 +1238,6 @@
         document.getElementById('qtyBateria').value = numBats;
       }
 
-      // Seleccionar inversor acorde a potencia kWp
       const kwpTotal = (numPaneles * panel.watts) / 1000;
       let bestInvIdx = 0;
       let minDiff = Infinity;
@@ -1269,7 +1273,6 @@
       const costoInst = instMode === 'gratis' ? 0 : Math.round(subEquipos * 0.10);
       const total = subEquipos + costoInst;
 
-      // Recomendación de calibre y protección DC
       const strings = qtyP >= 14 ? 2 : 1;
       const panelPorString = Math.ceil(qtyP / strings);
       const cableBat = inv.watts >= 10000 ? 'Cal. #2/0 AWG' : 'Cal. #2 AWG';
@@ -1397,7 +1400,6 @@
         </tr>
       `).join('');
 
-      // Actualizar especificaciones técnicas dinámicas
       const strings = qtyP >= 14 ? 2 : 1;
       const panelPorString = Math.ceil(qtyP / strings);
       document.getElementById('outTechSpecs').innerHTML = `
@@ -1460,7 +1462,6 @@
       }
     }
 
-    /* GESTIÓN DEL CATÁLOGO */
     function renderizarCatalogo() {
       const tbPaneles = document.querySelector('#catPanelesTable tbody');
       tbPaneles.innerHTML = catalogo.paneles.map((p, idx) => `
