@@ -1,663 +1,1566 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOLAR PRO - Cotizador Formal</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLAR PRO GT - Calculadora Solar y Generador de Cotizaciones</title>
   <style>
     :root {
-      --navy: #0f233c;
-      --navy-dark: #091729;
+      --navy: #0b2545;
+      --navy-dark: #071930;
+      --navy-light: #163a66;
       --amber: #f59e0b;
-      --amber-light: #fef3c7;
-      --slate-bg: #f4f6f9;
-      --border: #dce3ec;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
+      --gold: #fbbf24;
+      --bg-app: #eef2f6;
+      --border: #cbd5e1;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --green: #059669;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: #e2e8f0;
+      font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
       color: var(--text-main);
-      padding: 20px;
+      padding-bottom: 40px;
     }
 
-    .toolbar {
-      max-width: 900px;
-      margin: 0 auto 16px auto;
-      background: #ffffff;
-      padding: 12px 18px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    /* BARRA SUPERIOR DE NAVEGACIÓN */
+    .navbar {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      border-bottom: 3px solid var(--amber);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
     }
 
-    .toolbar-group {
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand-badge {
+      background: var(--amber);
+      color: var(--navy);
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-brand-text {
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .nav-brand-text small {
+      display: block;
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .tab-btn.active {
+      background: var(--amber);
+      color: var(--navy);
+      border-color: var(--amber);
+    }
+
+    .nav-actions {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
       border: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-weight: 600;
+      border-radius: 5px;
+      padding: 8px 14px;
       font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: opacity 0.2s;
+      transition: all 0.15s ease;
     }
 
-    .btn:hover { opacity: 0.9; }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-amber { background: var(--amber); color: #0f172a; }
-    .btn-outline { background: #f1f5f9; color: var(--text-main); border: 1px solid #cbd5e1; }
-    .btn-whatsapp { background: #16a34a; color: #fff; }
-
-    .sheet {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #ffffff;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-      overflow: hidden;
+    .btn-gold {
+      background-color: var(--amber);
+      color: var(--navy);
     }
 
-    .header {
-      background: var(--navy);
+    .btn-gold:hover {
+      background-color: var(--gold);
+    }
+
+    .btn-navy {
+      background-color: var(--navy-light);
       color: #ffffff;
-      padding: 24px 32px;
+      border: 1px solid #2b5486;
+    }
+
+    .btn-navy:hover {
+      background-color: #1f4e87;
+    }
+
+    .btn-green {
+      background-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background-color: #047857;
+    }
+
+    .btn-danger {
+      background-color: #dc2626;
+      color: #ffffff;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+
+    .btn-danger:hover {
+      background-color: #b91c1c;
+    }
+
+    /* CONTENEDOR DE PANELES DE CONFIGURACIÓN */
+    .app-container {
+      max-width: 1150px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .panel-section {
+      display: none;
+    }
+
+    .panel-section.active {
+      display: block;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 4px solid var(--amber);
+      padding-left: 10px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 4px solid var(--amber);
+      align-items: center;
     }
 
-    .brand h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: #111827;
+      background-color: #f8fafc;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 11px 13px;
+    }
+
+    .kpi-box.highlight {
+      background: var(--navy);
+      color: #ffffff;
+      border-top: 3px solid var(--amber);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
 
-    .brand p {
+    .kpi-box.highlight .kpi-label {
+      color: #d1d5db;
+    }
+
+    .kpi-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .kpi-box.highlight .kpi-value {
+      color: var(--gold);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .kpi-box.highlight .kpi-sub {
+      color: #e5e7eb;
+    }
+
+    .tech-advice {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 5px;
+      padding: 11px 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+
+    /* TABLA DEL CATÁLOGO */
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .catalog-table th {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .catalog-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .catalog-table input {
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       DISEÑO FORMAL DE COTIZACIÓN (EXACTAMENTE IGUAL AL PDF OFICIO)
+       ===================================================================== */
+    .preview-toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 12px auto;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 9px 14px;
+      border-radius: 6px;
       font-size: 12.5px;
-      color: #cbd5e1;
-      line-height: 1.4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .doc-meta {
-      text-align: right;
+    .page-sheet {
+      width: 8.5in;
+      min-height: 13in;
+      background-color: #ffffff;
+      margin: 0 auto;
+      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
-    .doc-meta h2 {
-      color: var(--amber);
-      font-size: 19px;
+    /* Encabezado Full-Bleed */
+    .header {
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 18px 13mm;
+      border-bottom: 4px solid var(--amber);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1;
+    }
+
+    .logo-box {
+      background-color: #ffffff;
+      border-radius: 5px;
+      padding: 5px 7px;
+      width: 108px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .company-info h1 {
+      color: var(--gold);
+      font-size: 20pt;
       font-weight: 800;
       letter-spacing: 0.5px;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
+      line-height: 1.1;
     }
 
-    .doc-meta div {
-      font-size: 12px;
-      color: #e2e8f0;
+    .company-info p.subtitle {
+      font-size: 9.2pt;
+      color: #f3f4f6;
+      font-weight: 500;
       margin-bottom: 3px;
     }
 
-    .doc-meta input {
-      background: transparent;
-      border: none;
-      border-bottom: 1px dashed rgba(255,255,255,0.35);
-      color: #ffffff;
-      font-size: 12px;
+    .company-info p.contact {
+      font-size: 8.8pt;
+      color: #d1d5db;
+    }
+
+    .header-right {
       text-align: right;
-      width: 145px;
+      min-width: 220px;
     }
 
-    .doc-meta input:focus {
-      outline: none;
-      border-bottom-color: var(--amber);
+    .header-right h2 {
+      color: var(--gold);
+      font-size: 14.5pt;
+      font-weight: 800;
+      margin-bottom: 5px;
+      letter-spacing: 0.4px;
     }
 
-    .content {
-      padding: 24px 32px;
+    .header-right p {
+      font-size: 9pt;
+      color: #e5e7eb;
+      margin-bottom: 2px;
     }
 
+    .header-right strong {
+      color: #ffffff;
+    }
+
+    .sheet-body {
+      padding: 15px 13mm 12mm 13mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Resumen técnico */
     .summary-box {
-      background: var(--slate-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      padding: 14px 18px;
-      margin-bottom: 22px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
     }
 
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 24px;
-      margin-bottom: 8px;
+      gap: 4px 16px;
+      margin-bottom: 6px;
     }
 
     .summary-row {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 12.5px;
+      font-size: 9.2pt;
+      line-height: 1.35;
     }
 
     .summary-label {
       font-weight: 700;
       color: var(--navy);
-      min-width: 128px;
+      width: 132px;
       flex-shrink: 0;
     }
 
-    .editable-field {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px dashed transparent;
-      color: var(--text-main);
-      font-size: 12.5px;
-      padding: 1px 2px;
+    .summary-value {
+      color: #1f2937;
+      flex: 1;
     }
 
-    .editable-field:hover, .editable-field:focus {
-      border-bottom-color: var(--amber);
-      outline: none;
-      background: rgba(255,255,255,0.8);
-    }
-
-    textarea.editable-field {
-      resize: vertical;
-      min-height: 34px;
+    .summary-loads {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 6px;
+      margin-top: 4px;
+      display: flex;
+      font-size: 9.2pt;
       line-height: 1.35;
     }
 
+    .summary-loads-label {
+      font-weight: 700;
+      color: var(--navy);
+      width: 132px;
+      flex-shrink: 0;
+    }
+
+    .summary-loads-text {
+      color: #1f2937;
+      flex: 1;
+    }
+
+    /* Títulos de sección */
     .section-title {
-      font-size: 14px;
+      font-size: 10.5pt;
       font-weight: 800;
       color: var(--navy);
-      text-transform: uppercase;
       border-left: 4px solid var(--amber);
-      padding-left: 10px;
-      margin-bottom: 12px;
-      letter-spacing: 0.3px;
+      padding-left: 9px;
+      margin-bottom: 9px;
+      text-transform: uppercase;
     }
 
-    table {
+    /* Tabla de equipos */
+    table.items-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    thead th {
-      background: var(--navy);
+    table.items-table thead th {
+      background-color: var(--navy);
       color: #ffffff;
-      font-size: 11.5px;
       font-weight: 700;
-      text-transform: uppercase;
-      padding: 10px 10px;
+      padding: 7px 9px;
+      font-size: 8.6pt;
       text-align: left;
     }
 
-    thead th.center { text-align: center; }
-    thead th.right { text-align: right; }
+    table.items-table thead th.center { text-align: center; }
+    table.items-table thead th.right { text-align: right; }
 
-    tbody td {
-      padding: 10px 10px;
-      border-bottom: 1px solid var(--border);
+    table.items-table tbody td {
+      padding: 7px 9px;
+      border-bottom: 1px solid #e2e8f0;
       vertical-align: top;
-      font-size: 12.5px;
     }
 
-    tbody tr:nth-child(even) {
-      background: #fafbfc;
+    table.items-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
     }
 
-    .col-cant { width: 65px; text-align: center; }
-    .col-price { width: 135px; text-align: right; }
-    .col-sub { width: 135px; text-align: right; font-weight: 700; color: var(--navy); }
-    .col-del { width: 32px; text-align: center; }
+    td.qty {
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 9.5pt;
+      width: 48px;
+    }
+
+    td.price, td.subtotal {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 700;
+      color: #111827;
+      font-size: 9.2pt;
+      width: 112px;
+    }
+
+    td.price.free {
+      color: var(--navy);
+    }
 
     .item-title {
       font-weight: 700;
-      color: var(--navy);
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-size: 12.5px;
-      margin-bottom: 3px;
+      color: #111827;
+      font-size: 9.4pt;
+      margin-bottom: 2px;
     }
 
     .item-desc {
-      color: var(--text-muted);
+      font-size: 8.5pt;
+      color: #4b5563;
+      line-height: 1.32;
+    }
+
+    .row-action-col {
+      width: 28px;
+      text-align: center;
+      vertical-align: middle !important;
+      padding: 4px !important;
+    }
+
+    /* Barra Inversión Total */
+    .total-bar-container {
       width: 100%;
-      border: none;
-      background: transparent;
-      font-size: 11.5px;
-      line-height: 1.35;
-      resize: none;
-      overflow: hidden;
-    }
-
-    .item-title:focus, .item-desc:focus, .num-input:focus {
-      outline: none;
-      background: #fffbeb;
-    }
-
-    .price-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 3px;
-    }
-
-    .num-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-size: 12.5px;
-      color: var(--text-main);
-    }
-
-    .num-input.center { text-align: center; font-weight: 700; }
-    .num-input.right { text-align: right; width: 95px; }
-
-    .btn-del {
-      background: none;
-      border: none;
-      color: #ef4444;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
-      padding: 2px 5px;
-    }
-
-    .total-wrapper {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
 
-    .total-box {
-      background: var(--navy);
+    .total-bar {
+      width: 305px;
+      background-color: var(--navy);
       color: #ffffff;
-      padding: 11px 20px;
+      border-radius: 5px;
+      border-bottom: 3px solid var(--amber);
+      padding: 9px 15px;
       display: flex;
-      align-items: center;
-      gap: 32px;
-      min-width: 340px;
       justify-content: space-between;
-    }
-
-    .total-box span.label {
+      align-items: center;
       font-weight: 800;
-      font-size: 13.5px;
-      letter-spacing: 0.4px;
+      font-size: 11.2pt;
+      letter-spacing: 0.3px;
     }
 
-    .total-box span.amount {
-      color: var(--amber);
-      font-weight: 800;
-      font-size: 17px;
+    .total-bar .amount {
+      color: var(--gold);
     }
 
-    .two-cols {
+    /* Sección 2: Tarjetas en dos columnas */
+    .two-col-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 13px;
+      margin-bottom: 14px;
     }
 
     .info-card {
-      background: var(--slate-bg);
-      border: 1px solid var(--border);
-      padding: 14px 16px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
     }
 
-    .info-card h4 {
-      color: var(--navy);
-      font-size: 12.5px;
+    .card-header {
+      font-size: 9.8pt;
       font-weight: 800;
-      border-bottom: 1px solid #cbd5e1;
+      color: var(--navy);
       padding-bottom: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 2.5px solid var(--amber);
     }
 
-    .info-card ul {
-      padding-left: 16px;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: var(--text-main);
+    .card-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
     }
 
-    .info-card li {
+    .card-list li {
+      position: relative;
+      padding-left: 12px;
       margin-bottom: 7px;
+      font-size: 8.8pt;
+      color: #374151;
+      line-height: 1.38;
     }
 
-    .info-card li strong {
+    .card-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
       color: var(--navy);
+      font-weight: 900;
+      font-size: 10.5pt;
+      line-height: 1.15;
     }
 
+    /* Pie de página */
     .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
       text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.5;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      margin-top: auto;
     }
 
-    .footer strong {
+    .footer-brand {
+      font-size: 9pt;
+      color: #374151;
+      margin-bottom: 3px;
+    }
+
+    .footer-brand strong {
       color: var(--navy);
     }
 
+    .footer-note {
+      font-size: 8.4pt;
+      color: #6b7280;
+      line-height: 1.35;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 3px;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(251, 191, 36, 0.22);
+      box-shadow: 0 0 0 1px var(--amber);
+    }
+
+    /* IMPRESIÓN / GUARDAR PDF EN UNA SOLA HOJA OFICIO */
     @media print {
       @page {
-        size: letter;
-        margin: 0.35in;
+        size: 8.5in 13in;
+        margin: 0;
       }
+
       body {
-        background: #ffffff;
+        background-color: #ffffff;
         padding: 0;
-      }
-      .toolbar, .no-print {
-        display: none !important;
-      }
-      .sheet {
-        box-shadow: none;
-        max-width: 100%;
-      }
-      .header, thead th, .total-box, .summary-box, .info-card {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .content {
-        padding: 14px 20px;
-      }
-      .header {
-        padding: 16px 20px;
-      }
-      tbody td {
-        padding: 7px 8px;
-      }
-      .doc-meta input {
-        border-bottom: none;
-      }
-    }
 
-    @media (max-width: 700px) {
-      .header, .summary-grid, .two-cols {
-        grid-template-columns: 1fr;
-        flex-direction: column;
-        gap: 12px;
+      .navbar,
+      .preview-toolbar,
+      .no-print,
+      #tab-calculadora,
+      #tab-catalogo {
+        display: none !important;
       }
-      .doc-meta, .doc-meta input {
-        text-align: left;
+
+      #tab-cotizacion {
+        display: block !important;
       }
-      .total-box {
-        width: 100%;
-        min-width: unset;
+
+      .app-container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .page-sheet {
+        width: 8.5in;
+        height: 13in;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: avoid;
+      }
+
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        background-color: transparent !important;
+        box-shadow: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="toolbar no-print">
-    <div class="toolbar-group">
-      <button class="btn btn-outline" onclick="addRow()">+ Agregar Fila</button>
-      <button class="btn btn-outline" onclick="resetTemplate()">Restaurar Valores</button>
-    </div>
-    <div class="toolbar-group">
-      <button class="btn btn-whatsapp" onclick="sendWhatsApp()">Enviar Resumen WhatsApp</button>
-      <button class="btn btn-amber" onclick="window.print()">Guardar / Imprimir PDF</button>
-    </div>
-  </div>
-
-  <div class="sheet">
-    <div class="header">
-      <div class="brand">
-        <h1>SOLAR PRO</h1>
-        <p>Ingeniería Fotovoltaica &amp; Sistemas de Respaldo Energético<br>
-        Tel: +502 3430-9939 &nbsp;|&nbsp; Correo: solarpro0924@gmail.com</p>
-      </div>
-      <div class="doc-meta">
-        <h2>COTIZACIÓN FORMAL</h2>
-        <div><strong>Fecha:</strong> <input type="text" id="fecha" value="15 de diciembre de 2026" /></div>
-        <div><strong>Validez de oferta:</strong> <input type="text" id="validez" value="15 días calendario" /></div>
-        <div><strong>Moneda:</strong> <input type="text" id="moneda" value="Quetzales (GTQ)" /></div>
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-badge">SOLAR PRO</span>
+      <div class="nav-brand-text">
+        Ingeniería Fotovoltaica GT
+        <small>Dimensionamiento Solar &amp; Cotizador Formal</small>
       </div>
     </div>
 
-    <div class="content">
-      <div class="summary-box">
-        <div class="summary-grid">
-          <div class="summary-row">
-            <span class="summary-label">Sistema Propuesto:</span>
-            <input type="text" class="editable-field" id="sistemaPropuesto" value="Autónomo / Híbrido 24 Horas" />
-          </div>
-          <div class="summary-row">
-            <span class="summary-label">Potencia Solar:</span>
-            <input type="text" class="editable-field" id="potenciaSolar" value="12.60 kWp (20 × 630 W)" />
-          </div>
-          <div class="summary-row">
-            <span class="summary-label">Potencia Inversor:</span>
-            <input type="text" class="editable-field" id="potenciaInversor" value="12,000 W (120/240 V Fase Dividida)" />
-          </div>
-          <div class="summary-row">
-            <span class="summary-label">Almacenamiento:</span>
-            <input type="text" class="editable-field" id="almacenamiento" value="38.4 kWh (8 × 48 V / 100 Ah)" />
-          </div>
-        </div>
-        <div class="summary-row">
-          <span class="summary-label">Cargas Cubiertas:</span>
-          <textarea class="editable-field" id="cargasCubiertas" rows="2">2 Aires acondicionados de 12,000 BTU convencionales, 1 bomba presurizadora, refrigerador, televisores, lavadora e iluminación residencial (operación continua 24 horas).</textarea>
-        </div>
-      </div>
-
-      <div class="section-title">1. Desglose de Equipos, Materiales e Instalación</div>
-
-      <table>
-        <thead>
-          <tr>
-            <th class="center col-cant">Cant.</th>
-            <th>Descripción del Equipo / Concepto</th>
-            <th class="right col-price">Precio Unitario</th>
-            <th class="right col-sub">Subtotal</th>
-            <th class="no-print col-del"></th>
-          </tr>
-        </thead>
-        <tbody id="itemsBody"></tbody>
-      </table>
-
-      <div class="total-wrapper">
-        <div class="total-box">
-          <span class="label">INVERSIÓN TOTAL</span>
-          <span class="amount" id="grandTotal">Q 140,700.00</span>
-        </div>
-      </div>
-
-      <div class="section-title">2. Especificaciones Técnicas y Condiciones Comerciales</div>
-
-      <div class="two-cols">
-        <div class="info-card">
-          <h4>Configuración Técnica del Sistema</h4>
-          <ul>
-            <li><strong>Arreglo Solar:</strong> <span contenteditable="true">2 cadenas (strings) independientes de 10 paneles de 630 W en serie (~490 V Voc), optimizadas para las entradas MPPT del inversor Growatt SPE 12 kW.</span></li>
-            <li><strong>Balance de Cargas (120/240 V):</strong> <span contenteditable="true">Conexión dedicada a 240 V para los 2 aires acondicionados convencionales de 12,000 BTU y circuitos balanceados a 120 V para bomba presurizadora y electrodomésticos.</span></li>
-            <li><strong>Respaldo Nocturno:</strong> <span contenteditable="true">Banco de 38.4 kWh configurado para garantizar autonomía continua durante toda la noche y madrugada.</span></li>
-          </ul>
-        </div>
-
-        <div class="info-card">
-          <h4>Condiciones Comerciales y Garantías</h4>
-          <ul>
-            <li><strong>Forma de Pago:</strong> 60% de anticipo (<strong id="anticipoTxt">Q 84,420.00</strong>) al aprobar la orden para despacho de equipos y 40% (<strong id="saldoTxt">Q 56,280.00</strong>) contra entrega y puesta en marcha.</li>
-            <li><strong>Tiempo de Ejecución:</strong> <span contenteditable="true">3 a 5 días hábiles posteriores a la confirmación del anticipo.</span></li>
-            <li><strong>Garantía de Equipos:</strong> <span contenteditable="true">Respaldo directo de fábrica en paneles solares, módulos de litio Huawei e inversor Growatt, más garantía en mano de obra de instalación.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer">
-        <strong>SOLAR PRO</strong> &nbsp;&bull;&nbsp; Tel. +502 3430-9939 &nbsp;&bull;&nbsp; solarpro0924@gmail.com<br>
-        Gracias por la oportunidad de presentar esta propuesta energética. Quedamos a sus órdenes para coordinar la visita técnica e inicio de obra.
-      </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="cambiarTab('tab-calculadora', this)">⚡ 1. Calculadora Solar</button>
+      <button class="tab-btn" onclick="cambiarTab('tab-cotizacion', this)">📄 2. Vista Cotización Formal</button>
+      <button class="tab-btn" onclick="cambiarTab('tab-catalogo', this)">⚙️ 3. Catálogo de Precios</button>
     </div>
+
+    <div class="nav-actions">
+      <button class="btn btn-navy" onclick="document.getElementById('logoInput').click()">🖼️ Logo</button>
+      <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="cargarLogo(event)">
+      <button class="btn btn-gold" onclick="imprimirPDF()">🖨️ Imprimir / PDF Oficio</button>
+    </div>
+  </nav>
+
+  <div class="app-container">
+
+    <!-- =========================================================
+         PESTAÑA 1: CALCULADORA DE DIMENSIONAMIENTO SOLAR
+         ========================================================= -->
+    <section id="tab-calculadora" class="panel-section active">
+      <div class="card">
+        <div class="card-title">Datos del Cliente y Consumo Energético</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre del Cliente</label>
+            <input type="text" id="inCliente" placeholder="Ej. Evelyn Córdoba" oninput="sincronizarEncabezado()">
+          </div>
+          <div class="form-group">
+            <label>Fecha de Cotización</label>
+            <input type="text" id="inFecha" value="15 de diciembre de 2026" oninput="sincronizarEncabezado()">
+          </div>
+          <div class="form-group">
+            <label>Tipo de Sistema</label>
+            <select id="inTipoSistema" onchange="calcularDimensionamiento()">
+              <option value="hibrido" selected>Autónomo / Híbrido 24 Horas (Con Baterías)</option>
+              <option value="ongrid">Interconectado a Red (On-Grid Sin Baterías)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Horas Sol Pico (HSP) - Petén / GT</label>
+            <input type="number" id="inHSP" value="4.5" step="0.1" min="2" max="7" oninput="calcularDimensionamiento()">
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 14px;">
+          <div class="form-group">
+            <label>Consumo Mensual Factura (kWh/mes)</label>
+            <input type="number" id="inKwhMes" value="1450" step="10" oninput="calcularDimensionamiento()">
+          </div>
+          <div class="form-group">
+            <label>% Cobertura Nocturna con Baterías</label>
+            <input type="number" id="inPctNoche" value="55" step="5" min="0" max="100" oninput="calcularDimensionamiento()">
+          </div>
+          <div class="form-group">
+            <label>Voltaje / Fase del Sistema</label>
+            <select id="inVoltaje" onchange="calcularDimensionamiento()">
+              <option value="120/240 V Fase Dividida" selected>120/240 V Fase Dividida (Bifásico)</option>
+              <option value="120 V Monofásico">120 V Monofásico</option>
+              <option value="220 V Trifásico">220 V Trifásico</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mano de Obra e Instalación</label>
+            <select id="inInstalacion" onchange="calcularDimensionamiento()">
+              <option value="gratis" selected>GRATIS (Bonificada Q 0.00)</option>
+              <option value="cobrada">Cobrar Instalación (10% Equipos)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label>Cargas Cubiertas por el Sistema (aparece en el cuadro resumen de la cotización)</label>
+          <input type="text" id="inCargas" value="2 Aires acondicionados de 12,000 BTU, bomba presurizadora, refrigerador, televisores, lavadora e iluminación residencial (operación continua 24 horas).">
+        </div>
+      </div>
+
+      <!-- SELECCIÓN DE EQUIPOS DEL CATÁLOGO -->
+      <div class="card">
+        <div class="card-title">
+          <span>Selección de Equipos y Ajustes Manuales</span>
+          <button class="btn btn-navy" style="padding: 5px 11px; font-size: 12px;" onclick="autoSeleccionarEquipos()">✨ Auto-Dimensionar según kWh</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Modelo de Panel Solar</label>
+            <select id="selPanel" onchange="actualizarPreciosDesdeCatalogo()"></select>
+          </div>
+          <div class="form-group">
+            <label>Cantidad de Paneles</label>
+            <input type="number" id="qtyPanel" value="20" min="1" oninput="actualizarKpis()">
+          </div>
+          <div class="form-group">
+            <label>Modelo de Inversor</label>
+            <select id="selInversor" onchange="actualizarPreciosDesdeCatalogo()"></select>
+          </div>
+          <div class="form-group">
+            <label>Modelo de Batería de Litio</label>
+            <select id="selBateria" onchange="actualizarPreciosDesdeCatalogo()"></select>
+          </div>
+          <div class="form-group">
+            <label>Cantidad de Baterías</label>
+            <input type="number" id="qtyBateria" value="4" min="0" oninput="actualizarKpis()">
+          </div>
+          <div class="form-group">
+            <label>Estructura de Montaje (Q)</label>
+            <input type="number" id="precioEstructura" value="15000" step="100" oninput="actualizarKpis()">
+          </div>
+          <div class="form-group">
+            <label>Accesorios Eléctricos DC/AC (Q)</label>
+            <input type="number" id="precioAccesorios" value="17500" step="100" oninput="actualizarKpis()">
+          </div>
+        </div>
+
+        <!-- INDICADORES TÉCNICOS Y FINANCIEROS -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Potencia Fotovoltaica</div>
+            <div class="kpi-value" id="kpiKwp">12.60 kWp</div>
+            <div class="kpi-sub" id="kpiGenDia">Generación est.: 45.4 kWh/día</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Almacenamiento Litio</div>
+            <div class="kpi-value" id="kpiKwhBat">19.2 kWh</div>
+            <div class="kpi-sub" id="kpiBatInfo">4 módulos LiFePO4 48V</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Protección y Cableado</div>
+            <div class="kpi-value" id="kpiCable">Cal. #10 AWG / #2 AWG</div>
+            <div class="kpi-sub" id="kpiBreaker">Breaker Bat: 250A DC</div>
+          </div>
+          <div class="kpi-box highlight">
+            <div class="kpi-label">Inversión Total Estimada</div>
+            <div class="kpi-value" id="kpiTotal">Q 111,100.00</div>
+            <div class="kpi-sub" id="kpiAnticipo">Anticipo 60%: Q 66,660.00</div>
+          </div>
+        </div>
+
+        <div class="tech-advice" id="techSummaryBox">
+          <strong>Recomendación Técnica:</strong> Sistema configurado con arreglo solar en serie optimizado para MPPT de alto voltaje y banco de litio LiFePO4 con BMS integrado.
+        </div>
+
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px;">
+          <button class="btn btn-green" onclick="generarCotizacionFormal()">📄 Generar Cotización Formal con este Diseño →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 2: VISTA PREVIA DE COTIZACIÓN FORMAL (PLANTILLA OFICIO)
+         ========================================================= -->
+    <section id="tab-cotizacion" class="panel-section">
+      <div class="preview-toolbar">
+        <div>💡 <strong>Cotización Formal Lista:</strong> Haz clic sobre cualquier texto o precio en la hoja para editarlo directamente antes de imprimir o guardar PDF.</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-navy" style="padding:5px 10px; font-size:12px;" onclick="agregarFilaCotizacion()">➕ Agregar Fila</button>
+          <button class="btn btn-gold" style="padding:5px 12px; font-size:12px;" onclick="imprimirPDF()">🖨️ Guardar PDF (1 Hoja Oficio)</button>
+        </div>
+      </div>
+
+      <!-- HOJA TAMAÑO OFICIO EXACTA -->
+      <div class="page-sheet" id="cotizacionSheet">
+        <!-- ENCABEZADO -->
+        <div class="header">
+          <div class="header-left">
+            <div class="logo-box" id="logoContainer" onclick="document.getElementById('logoInput').click()" title="Haz clic para cambiar tu logo">
+              <svg id="defaultLogo" width="92" height="50" viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="128" cy="24" r="14" fill="#fbbf24"/>
+                <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="128" y1="4" x2="128" y2="8"/>
+                  <line x1="128" y1="40" x2="128" y2="44"/>
+                  <line x1="108" y1="24" x2="112" y2="24"/>
+                  <line x1="144" y1="24" x2="148" y2="24"/>
+                  <line x1="114" y1="10" x2="117" y2="13"/>
+                  <line x1="139" y1="35" x2="142" y2="38"/>
+                  <line x1="142" y1="10" x2="139" y2="13"/>
+                  <line x1="117" y1="35" x2="114" y2="38"/>
+                </g>
+                <polygon points="22,48 75,14 128,48" fill="#0b2545"/>
+                <polygon points="75,18 118,45 75,45" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.2"/>
+                <line x1="90" y1="27" x2="90" y2="45" stroke="#93c5fd" stroke-width="1"/>
+                <line x1="104" y1="36" x2="104" y2="45" stroke="#93c5fd" stroke-width="1"/>
+                <line x1="75" y1="32" x2="98" y2="32" stroke="#93c5fd" stroke-width="1"/>
+                <rect x="48" y="34" width="12" height="12" fill="#fbbf24" rx="1"/>
+                <line x1="54" y1="34" x2="54" y2="46" stroke="#0b2545" stroke-width="1.2"/>
+                <line x1="48" y1="40" x2="60" y2="40" stroke="#0b2545" stroke-width="1.2"/>
+                <polygon points="146,36 134,56 144,56 138,74 156,50 145,50" fill="#38bdf8"/>
+                <rect x="10" y="52" width="156" height="22" rx="3" fill="#fbbf24" stroke="#0b2545" stroke-width="1.5"/>
+                <text x="88" y="68" font-family="Arial, sans-serif" font-weight="900" font-size="16.5" fill="#0b2545" text-anchor="middle">SOLAR PRO</text>
+                <rect x="18" y="76" width="140" height="13" rx="2" fill="#0b2545"/>
+                <text x="88" y="85.5" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#ffffff" text-anchor="middle">ENERGÍA RENOVABLE PARA TU HOGAR</text>
+              </svg>
+            </div>
+            <div class="company-info">
+              <h1 contenteditable="true">SOLAR PRO</h1>
+              <p class="subtitle" contenteditable="true">Ingeniería Fotovoltaica &amp; Sistemas de Respaldo Energético</p>
+              <p class="contact" contenteditable="true">Tel: +502 3430-9939 | Correo: solarpro0924@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <h2 contenteditable="true">COTIZACIÓN FORMAL</h2>
+            <p id="rowClienteHeader" style="display:none;"><strong>Cliente:</strong> <span contenteditable="true" id="outCliente"></span></p>
+            <p><strong>Fecha:</strong> <span contenteditable="true" id="outFecha">15 de diciembre de 2026</span></p>
+            <p><strong>Validez de oferta:</strong> <span contenteditable="true">15 días calendario</span></p>
+            <p><strong>Moneda:</strong> <span contenteditable="true">Quetzales (GTQ)</span></p>
+          </div>
+        </div>
+
+        <div class="sheet-body">
+          <!-- RESUMEN TÉCNICO -->
+          <div class="summary-box">
+            <div class="summary-grid">
+              <div class="summary-row">
+                <div class="summary-label">Sistema Propuesto:</div>
+                <div class="summary-value" contenteditable="true" id="outSistema">Autónomo / Híbrido 24 Horas</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">Potencia Solar:</div>
+                <div class="summary-value" contenteditable="true" id="outPotenciaSolar">12.60 kWp (20 × 630 W)</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">Potencia Inversor:</div>
+                <div class="summary-value" contenteditable="true" id="outPotenciaInversor">12,000 W (120/240 V Fase Dividida)</div>
+              </div>
+              <div class="summary-row">
+                <div class="summary-label">Almacenamiento:</div>
+                <div class="summary-value" contenteditable="true" id="outAlmacenamiento">19.2 kWh (4 × 48 V / 100 Ah)</div>
+              </div>
+            </div>
+            <div class="summary-loads">
+              <div class="summary-loads-label">Cargas Cubiertas:</div>
+              <div class="summary-loads-text" contenteditable="true" id="outCargas">2 Aires acondicionados de 12,000 BTU, bomba presurizadora, refrigerador, televisores, lavadora e iluminación residencial (operación continua 24 horas).</div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 1: TABLA DE DESGLOSE -->
+          <div class="section-title">1. Desglose de Equipos, Materiales e Instalación</div>
+
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th class="center" style="width: 48px;">CANT.</th>
+                <th>DESCRIPCIÓN DEL EQUIPO / CONCEPTO</th>
+                <th class="right" style="width: 112px;">PRECIO UNITARIO</th>
+                <th class="right" style="width: 112px;">SUBTOTAL</th>
+                <th class="center no-print" style="width: 28px;"></th>
+              </tr>
+            </thead>
+            <tbody id="quoteItemsBody"></tbody>
+          </table>
+
+          <!-- INVERSIÓN TOTAL -->
+          <div class="total-bar-container">
+            <div class="total-bar">
+              <span>INVERSIÓN TOTAL</span>
+              <span class="amount" id="outGrandTotal">Q 0.00</span>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 2: ESPECIFICACIONES TÉCNICAS Y CONDICIONES COMERCIALES -->
+          <div class="section-title">2. Especificaciones Técnicas y Condiciones Comerciales</div>
+
+          <div class="two-col-grid">
+            <div class="info-card">
+              <div class="card-header" contenteditable="true">Configuración Técnica del Sistema</div>
+              <ul class="card-list" id="outTechSpecs">
+                <li contenteditable="true"><strong>Arreglo Solar:</strong> Cadenas en serie optimizadas para el rango MPPT del inversor seleccionado.</li>
+                <li contenteditable="true"><strong>Balance de Cargas:</strong> Distribución eléctrica protegida con supresores de picos y puesta a tierra.</li>
+                <li contenteditable="true"><strong>Respaldo Energético:</strong> Banco de baterías de litio LiFePO4 con BMS integrado para operación continua.</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <div class="card-header" contenteditable="true">Condiciones Comerciales y Garantías</div>
+              <ul class="card-list">
+                <li><strong>Forma de Pago:</strong> 60% de anticipo (<strong id="outAnticipo">Q 0.00</strong>) al aprobar la orden para despacho de equipos y 40% (<strong id="outSaldo">Q 0.00</strong>) contra entrega y puesta en marcha.</li>
+                <li contenteditable="true"><strong>Tiempo de Ejecución:</strong> 3 a 5 días hábiles posteriores a la confirmación del anticipo.</li>
+                <li contenteditable="true" id="outGarantia"><strong>Garantía de Equipos e Instalación:</strong> 1 año de garantía directa en paneles solares, módulos de litio, inversor y mano de obra de instalación.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- PIE DE PÁGINA -->
+          <div class="footer">
+            <div class="footer-brand" contenteditable="true">
+              <strong>SOLAR PRO</strong> &bull; Tel. +502 3430-9939 &bull; solarpro0924@gmail.com
+            </div>
+            <div class="footer-note" contenteditable="true">
+              Gracias por la oportunidad de presentar esta propuesta energética. Quedamos a sus órdenes para coordinar la visita técnica e inicio de obra.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 3: CATÁLOGO CONFIGURABLE DE EQUIPOS Y PRECIOS
+         ========================================================= -->
+    <section id="tab-catalogo" class="panel-section">
+      <div class="card">
+        <div class="card-title">
+          <span>Catálogo de Equipos y Precios Unitarios (GTQ)</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-green" style="padding:5px 11px; font-size:12px;" onclick="guardarCatalogo()">💾 Guardar Catálogo</button>
+            <button class="btn btn-navy" style="padding:5px 11px; font-size:12px;" onclick="restaurarCatalogo()">Restaurar Default</button>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: #4b5563; margin-bottom: 12px;">
+          Edita aquí los precios o agrega nuevos modelos de paneles, inversores y baterías. Los cambios se guardan en tu navegador y se aplican automáticamente en la calculadora.
+        </p>
+
+        <h3 style="font-size:13.5px; color:var(--navy); margin: 12px 0 6px 0;">Paneles Solares</h3>
+        <table class="catalog-table" id="catPanelesTable">
+          <thead>
+            <tr>
+              <th>Nombre del Panel</th>
+              <th style="width:110px;">Potencia (W)</th>
+              <th style="width:130px;">Precio (Q)</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn btn-navy" style="margin-top:6px; padding:4px 10px; font-size:12px;" onclick="agregarItemCatalogo('paneles')">+ Agregar Panel</button>
+
+        <h3 style="font-size:13.5px; color:var(--navy); margin: 16px 0 6px 0;">Inversores</h3>
+        <table class="catalog-table" id="catInversoresTable">
+          <thead>
+            <tr>
+              <th>Marca / Modelo de Inversor</th>
+              <th style="width:110px;">Potencia (W)</th>
+              <th style="width:130px;">Precio (Q)</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn btn-navy" style="margin-top:6px; padding:4px 10px; font-size:12px;" onclick="agregarItemCatalogo('inversores')">+ Agregar Inversor</button>
+
+        <h3 style="font-size:13.5px; color:var(--navy); margin: 16px 0 6px 0;">Baterías de Litio</h3>
+        <table class="catalog-table" id="catBateriasTable">
+          <thead>
+            <tr>
+              <th>Marca / Modelo de Batería</th>
+              <th style="width:110px;">Capacidad (kWh)</th>
+              <th style="width:130px;">Precio (Q)</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn btn-navy" style="margin-top:6px; padding:4px 10px; font-size:12px;" onclick="agregarItemCatalogo('baterias')">+ Agregar Batería</button>
+      </div>
+    </section>
+
   </div>
 
   <script>
-    const defaultItems = [
-      {
-        cant: 20,
-        title: "Panel Solar Monocristalino de 630 W",
-        desc: "Módulo fotovoltaico de alta eficiencia para generación diaria (12.60 kWp totales).",
-        price: 1200.00
-      },
-      {
-        cant: 8,
-        title: "Batería de Litio Huawei 48 V / 100 Ah",
-        desc: "Módulo de almacenamiento LiFePO4 (4.8 kWh c/u; 38.4 kWh nominales totales) con BMS integrado.",
-        price: 7400.00
-      },
-      {
-        cant: 1,
-        title: "Inversor Growatt SPE de 12,000 W (48 V)",
-        desc: "Inversor híbrido / off-grid de fase dividida 120/240 V con doble controlador MPPT de alto voltaje.",
-        price: 25000.00
-      },
-      {
-        cant: 1,
-        title: "Estructura para Instalación de Paneles Solares",
-        desc: "Sistema completo de montaje en aluminio anodizado, rieles, abrazaderas y tornillería inoxidable para 20 módulos.",
-        price: 15000.00
-      },
-      {
-        cant: 1,
-        title: "Accesorios de Instalación Eléctrica",
-        desc: "Cableado fotovoltaico UV, cableado DC de potencia para banco de baterías, protecciones termomagnéticas DC/AC, supresores de picos (DPS), barras colectoras y puesta a tierra.",
-        price: 17500.00
+    const CATALOGO_DEFAULT = {
+      paneles: [
+        { id: 'p630', nombre: 'Panel Solar Monocristalino de 630 W', watts: 630, precio: 1200 },
+        { id: 'p580', nombre: 'Panel Solar Monocristalino de 580 W', watts: 580, precio: 1120 },
+        { id: 'p450', nombre: 'Panel Solar Monocristalino de 450 W', watts: 450, precio: 1050 },
+        { id: 'p400', nombre: 'Panel Solar Monocristalino de 400 W', watts: 400, precio: 990 }
+      ],
+      inversores: [
+        { id: 'inv12g', nombre: 'Inversor Growatt SPE de 12,000 W (48 V)', watts: 12000, precio: 25000, desc: 'Inversor híbrido / off-grid de fase dividida 120/240 V con doble controlador MPPT de alto voltaje.' },
+        { id: 'inv10s', nombre: 'Inversor Sunshine de 10,000 W (48 V)', watts: 10000, precio: 15400, desc: 'Inversor híbrido / off-grid de fase dividida 120/240 V con controlador de carga MPPT de alto rendimiento.' },
+        { id: 'inv6s',  nombre: 'Inversor Cargador Sunshine de 6,000 W (48 V)', watts: 6000, precio: 10999, desc: 'Inversor cargador híbrido / off-grid de onda senoidal pura con controlador de carga solar MPPT integrado.' }
+      ],
+      baterias: [
+        { id: 'bh48', nombre: 'Batería de Litio Huawei 48 V / 100 Ah', kwh: 4.8, precio: 7400, desc: 'Módulo de almacenamiento LiFePO4 (4.8 kWh c/u) con BMS integrado.' }
+      ]
+    };
+
+    let catalogo = JSON.parse(localStorage.getItem('solarpro_catalogo_v1')) || JSON.parse(JSON.stringify(CATALOGO_DEFAULT));
+
+    function formatQ(valor) {
+      return 'Q ' + Number(valor || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function parseMoneda(texto) {
+      if (!texto) return 0;
+      const limpio = texto.toString().trim().toUpperCase();
+      if (limpio === 'GRATIS' || limpio === 'INCLUIDO' || limpio === '-') return 0;
+      const num = parseFloat(limpio.replace(/[^0-9.-]/g, ''));
+      return isNaN(num) ? 0 : num;
+    }
+
+    function cambiarTab(tabId, btn) {
+      document.querySelectorAll('.panel-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function poblarSelectores() {
+      const selPanel = document.getElementById('selPanel');
+      const selInv = document.getElementById('selInversor');
+      const selBat = document.getElementById('selBateria');
+
+      selPanel.innerHTML = catalogo.paneles.map((p, i) =>
+        `<option value="${i}">${p.nombre} — ${formatQ(p.precio)}</option>`
+      ).join('');
+
+      selInv.innerHTML = catalogo.inversores.map((inv, i) =>
+        `<option value="${i}">${inv.nombre} — ${formatQ(inv.precio)}</option>`
+      ).join('');
+
+      selBat.innerHTML = catalogo.baterias.map((b, i) =>
+        `<option value="${i}">${b.nombre} (${b.kwh} kWh) — ${formatQ(b.precio)}</option>`
+      ).join('');
+    }
+
+    function actualizarPreciosDesdeCatalogo() {
+      const qtyP = parseInt(document.getElementById('qtyPanel').value) || 0;
+      const qtyB = parseInt(document.getElementById('qtyBateria').value) || 0;
+
+      // Ajustar estructura y accesorios sugeridos según tamaño
+      document.getElementById('precioEstructura').value = Math.max(4500, qtyP * 650);
+      document.getElementById('precioAccesorios').value = Math.max(6500, Math.round((qtyP * 400 + qtyB * 1100) / 50) * 50);
+
+      actualizarKpis();
+    }
+
+    function calcularDimensionamiento() {
+      const tipo = document.getElementById('inTipoSistema').value;
+      const qtyBatInput = document.getElementById('qtyBateria');
+      if (tipo === 'ongrid') {
+        qtyBatInput.value = 0;
+      } else if (parseInt(qtyBatInput.value) === 0) {
+        qtyBatInput.value = 4;
       }
-    ];
-
-    function formatQ(num) {
-      return "Q " + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      actualizarKpis();
     }
 
-    function autoResize(el) {
-      el.style.height = 'auto';
-      el.style.height = el.scrollHeight + 'px';
+    function autoSeleccionarEquipos() {
+      const kwhMes = parseFloat(document.getElementById('inKwhMes').value) || 1000;
+      const hsp = parseFloat(document.getElementById('inHSP').value) || 4.5;
+      const pctNoche = (parseFloat(document.getElementById('inPctNoche').value) || 50) / 100;
+      const tipo = document.getElementById('inTipoSistema').value;
+
+      const idxPanel = parseInt(document.getElementById('selPanel').value) || 0;
+      const panel = catalogo.paneles[idxPanel] || catalogo.paneles[0];
+
+      // Energía diaria requerida (con factor de eficiencia 0.80)
+      const kwhDia = kwhMes / 30;
+      const kwpRequerido = kwhDia / (hsp * 0.80);
+      const numPaneles = Math.max(4, Math.ceil((kwpRequerido * 1000) / panel.watts));
+      document.getElementById('qtyPanel').value = numPaneles;
+
+      // Baterías requeridas (profundidad descarga 85%)
+      const idxBat = parseInt(document.getElementById('selBateria').value) || 0;
+      const bat = catalogo.baterias[idxBat] || catalogo.baterias[0];
+      if (tipo === 'ongrid') {
+        document.getElementById('qtyBateria').value = 0;
+      } else {
+        const kwhNoche = kwhDia * pctNoche;
+        const numBats = Math.max(1, Math.ceil(kwhNoche / (bat.kwh * 0.85)));
+        document.getElementById('qtyBateria').value = numBats;
+      }
+
+      // Seleccionar inversor acorde a potencia kWp
+      const kwpTotal = (numPaneles * panel.watts) / 1000;
+      let bestInvIdx = 0;
+      let minDiff = Infinity;
+      catalogo.inversores.forEach((inv, idx) => {
+        const diff = Math.abs((inv.watts / 1000) - kwpTotal);
+        if (diff < minDiff) {
+          minDiff = diff;
+          bestInvIdx = idx;
+        }
+      });
+      document.getElementById('selInversor').value = bestInvIdx;
+
+      actualizarPreciosDesdeCatalogo();
     }
 
-    function createRowElement(item) {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td class="col-cant">
-          <input type="number" class="num-input center cant" min="1" step="1" value="${item.cant}" oninput="recalc()" />
-        </td>
-        <td>
-          <input type="text" class="item-title" value="${item.title.replace(/"/g, '&quot;')}" />
-          <textarea class="item-desc" rows="2" oninput="autoResize(this)">${item.desc}</textarea>
-        </td>
-        <td class="col-price">
-          <div class="price-wrap">
-            <span>Q</span>
-            <input type="number" class="num-input right price" min="0" step="0.01" value="${item.price.toFixed(2)}" oninput="recalc()" />
-          </div>
-        </td>
-        <td class="col-sub subtotal">${formatQ(item.cant * item.price)}</td>
-        <td class="no-print col-del">
-          <button class="btn-del" title="Eliminar fila" onclick="removeRow(this)">&times;</button>
-        </td>
+    function actualizarKpis() {
+      const panel = catalogo.paneles[parseInt(document.getElementById('selPanel').value) || 0];
+      const inv = catalogo.inversores[parseInt(document.getElementById('selInversor').value) || 0];
+      const bat = catalogo.baterias[parseInt(document.getElementById('selBateria').value) || 0];
+
+      const qtyP = parseInt(document.getElementById('qtyPanel').value) || 0;
+      const qtyB = parseInt(document.getElementById('qtyBateria').value) || 0;
+      const pEst = parseFloat(document.getElementById('precioEstructura').value) || 0;
+      const pAcc = parseFloat(document.getElementById('precioAccesorios').value) || 0;
+      const hsp = parseFloat(document.getElementById('inHSP').value) || 4.5;
+      const instMode = document.getElementById('inInstalacion').value;
+
+      const kwp = (qtyP * panel.watts) / 1000;
+      const genDia = kwp * hsp * 0.80;
+      const kwhBat = qtyB * bat.kwh;
+
+      const subEquipos = (qtyP * panel.precio) + (qtyB * bat.precio) + inv.precio + pEst + pAcc;
+      const costoInst = instMode === 'gratis' ? 0 : Math.round(subEquipos * 0.10);
+      const total = subEquipos + costoInst;
+
+      // Recomendación de calibre y protección DC
+      const strings = qtyP >= 14 ? 2 : 1;
+      const panelPorString = Math.ceil(qtyP / strings);
+      const cableBat = inv.watts >= 10000 ? 'Cal. #2/0 AWG' : 'Cal. #2 AWG';
+      const breakerBat = inv.watts >= 10000 ? 'Breaker Bat: 250A DC' : 'Breaker Bat: 150A DC';
+
+      document.getElementById('kpiKwp').innerText = `${kwp.toFixed(2)} kWp`;
+      document.getElementById('kpiGenDia').innerText = `Generación est.: ${genDia.toFixed(1)} kWh/día`;
+      document.getElementById('kpiKwhBat').innerText = `${kwhBat.toFixed(1)} kWh`;
+      document.getElementById('kpiBatInfo').innerText = qtyB > 0 ? `${qtyB} módulos LiFePO4 48V` : 'Sin banco de baterías';
+      document.getElementById('kpiCable').innerText = `PV #10 AWG | ${cableBat}`;
+      document.getElementById('kpiBreaker').innerText = breakerBat;
+      document.getElementById('kpiTotal').innerText = formatQ(total);
+      document.getElementById('kpiAnticipo').innerText = `Anticipo 60%: ${formatQ(total * 0.60)}`;
+
+      document.getElementById('techSummaryBox').innerHTML =
+        `<strong>Recomendación Técnica SOLAR PRO:</strong> Arreglo de <strong>${strings} cadena(s)</strong> de ~${panelPorString} paneles de ${panel.watts} W en serie con cable fotovoltaico UV #10 AWG, protección termomagnética DC/AC, DPS contra sobretensiones y cable de potencia ${cableBat} para banco de ${kwhBat.toFixed(1)} kWh.`;
+    }
+
+    function sincronizarEncabezado() {
+      const cliente = document.getElementById('inCliente').value.trim();
+      const fecha = document.getElementById('inFecha').value.trim();
+      const rowCliente = document.getElementById('rowClienteHeader');
+
+      if (cliente) {
+        rowCliente.style.display = 'block';
+        document.getElementById('outCliente').innerText = cliente;
+      } else {
+        rowCliente.style.display = 'none';
+      }
+
+      if (fecha) {
+        document.getElementById('outFecha').innerText = fecha;
+      }
+    }
+
+    function generarCotizacionFormal() {
+      sincronizarEncabezado();
+
+      const panel = catalogo.paneles[parseInt(document.getElementById('selPanel').value) || 0];
+      const inv = catalogo.inversores[parseInt(document.getElementById('selInversor').value) || 0];
+      const bat = catalogo.baterias[parseInt(document.getElementById('selBateria').value) || 0];
+
+      const qtyP = parseInt(document.getElementById('qtyPanel').value) || 0;
+      const qtyB = parseInt(document.getElementById('qtyBateria').value) || 0;
+      const pEst = parseFloat(document.getElementById('precioEstructura').value) || 0;
+      const pAcc = parseFloat(document.getElementById('precioAccesorios').value) || 0;
+      const instMode = document.getElementById('inInstalacion').value;
+      const voltaje = document.getElementById('inVoltaje').value;
+      const cargas = document.getElementById('inCargas').value;
+
+      const kwp = (qtyP * panel.watts) / 1000;
+      const kwhBat = qtyB * bat.kwh;
+
+      document.getElementById('outSistema').innerText = qtyB > 0 ? 'Autónomo / Híbrido 24 Horas' : 'Interconectado a Red (On-Grid)';
+      document.getElementById('outPotenciaSolar').innerText = `${kwp.toFixed(2)} kWp (${qtyP} × ${panel.watts} W)`;
+      document.getElementById('outPotenciaInversor').innerText = `${inv.watts.toLocaleString('en-US')} W (${voltaje})`;
+      document.getElementById('outAlmacenamiento').innerText = qtyB > 0 ? `${kwhBat.toFixed(1)} kWh (${qtyB} × 48 V / 100 Ah)` : 'No aplica (Sistema On-Grid)';
+      document.getElementById('outCargas').innerText = cargas;
+
+      const subEquipos = (qtyP * panel.precio) + (qtyB * bat.precio) + inv.precio + pEst + pAcc;
+      const costoInst = instMode === 'gratis' ? 0 : Math.round(subEquipos * 0.10);
+
+      const filas = [
+        {
+          cant: qtyP,
+          titulo: panel.nombre,
+          desc: `Módulo fotovoltaico de alta eficiencia para generación diaria (${kwp.toFixed(2)} kWp totales).`,
+          precio: panel.precio,
+          gratis: false
+        }
+      ];
+
+      if (qtyB > 0) {
+        filas.push({
+          cant: qtyB,
+          titulo: bat.nombre,
+          desc: `Módulo de almacenamiento LiFePO4 (${bat.kwh} kWh c/u; ${kwhBat.toFixed(1)} kWh nominales totales) con BMS integrado.`,
+          precio: bat.precio,
+          gratis: false
+        });
+      }
+
+      filas.push(
+        {
+          cant: 1,
+          titulo: inv.nombre,
+          desc: inv.desc || `Inversor de onda senoidal pura (${voltaje}) con controlador solar MPPT integrado.`,
+          precio: inv.precio,
+          gratis: false
+        },
+        {
+          cant: 1,
+          titulo: 'Estructura para Instalación de Paneles sobre Techo',
+          desc: `Sistema completo de montaje en aluminio anodizado, rieles, abrazaderas y tornillería inoxidable para ${qtyP} módulos.`,
+          precio: pEst,
+          gratis: false
+        },
+        {
+          cant: 1,
+          titulo: 'Accesorios de Instalación Eléctrica',
+          desc: 'Cableado fotovoltaico UV, cableado DC de potencia para banco de baterías, protecciones termomagnéticas AC/DC, supresores de picos (DPS), barras colectoras y puesta a tierra.',
+          precio: pAcc,
+          gratis: false
+        },
+        {
+          cant: 1,
+          titulo: 'Mano de Obra e Instalación Profesional',
+          desc: 'Montaje estructural, cableado, configuración de inversor/baterías, pruebas de carga y puesta en marcha.',
+          precio: costoInst,
+          gratis: instMode === 'gratis'
+        }
+      );
+
+      const tbody = document.getElementById('quoteItemsBody');
+      tbody.innerHTML = filas.map(f => `
+        <tr>
+          <td class="qty" contenteditable="true" oninput="recalcularTablaCotizacion()">${f.cant}</td>
+          <td>
+            <div class="item-title" contenteditable="true">${f.titulo}</div>
+            <div class="item-desc" contenteditable="true">${f.desc}</div>
+          </td>
+          <td class="price ${f.gratis ? 'free' : ''}" contenteditable="true" oninput="recalcularTablaCotizacion()">${f.gratis ? 'GRATIS' : formatQ(f.precio)}</td>
+          <td class="subtotal">${formatQ(f.cant * f.precio)}</td>
+          <td class="row-action-col no-print"><button class="btn-danger" onclick="eliminarFilaCotizacion(this)" title="Eliminar fila">✕</button></td>
+        </tr>
+      `).join('');
+
+      // Actualizar especificaciones técnicas dinámicas
+      const strings = qtyP >= 14 ? 2 : 1;
+      const panelPorString = Math.ceil(qtyP / strings);
+      document.getElementById('outTechSpecs').innerHTML = `
+        <li contenteditable="true"><strong>Arreglo Solar:</strong> ${strings} cadena(s) de ${panelPorString} paneles de ${panel.watts} W en serie (${kwp.toFixed(2)} kWp), optimizadas para las entradas MPPT del ${inv.nombre}.</li>
+        <li contenteditable="true"><strong>Balance de Cargas (${voltaje}):</strong> Distribución eléctrica protegida con supresores de picos (DPS), protecciones AC/DC y sistema de puesta a tierra.</li>
+        <li contenteditable="true"><strong>Respaldo Nocturno:</strong> ${qtyB > 0 ? `Banco de ${kwhBat.toFixed(1)} kWh en litio configurado para garantizar autonomía continua durante toda la noche y cortes de red.` : 'Sistema sincronizado con la red eléctrica para máximo ahorro en facturación mensual.'}</li>
       `;
-      return tr;
+
+      recalcularTablaCotizacion();
+      cambiarTab('tab-cotizacion', document.querySelectorAll('.tab-btn')[1]);
     }
 
-    function renderRows(items) {
-      const tbody = document.getElementById("itemsBody");
-      tbody.innerHTML = "";
-      items.forEach(item => {
-        const tr = createRowElement(item);
-        tbody.appendChild(tr);
-        autoResize(tr.querySelector(".item-desc"));
-      });
-      recalc();
-    }
-
-    function recalc() {
+    function recalcularTablaCotizacion() {
+      const filas = document.querySelectorAll('#quoteItemsBody tr');
       let total = 0;
-      document.querySelectorAll("#itemsBody tr").forEach(tr => {
-        const cant = parseFloat(tr.querySelector(".cant").value) || 0;
-        const price = parseFloat(tr.querySelector(".price").value) || 0;
-        const sub = cant * price;
-        tr.querySelector(".subtotal").textContent = formatQ(sub);
+
+      filas.forEach(tr => {
+        const cant = parseFloat(tr.cells[0].innerText.replace(/[^0-9.]/g, '')) || 0;
+        const txtPrecio = tr.cells[2].innerText.trim().toUpperCase();
+        const precio = parseMoneda(txtPrecio);
+
+        if (txtPrecio === 'GRATIS') {
+          tr.cells[2].classList.add('free');
+        } else {
+          tr.cells[2].classList.remove('free');
+        }
+
+        const sub = cant * precio;
         total += sub;
+        tr.cells[3].innerText = formatQ(sub);
       });
 
-      document.getElementById("grandTotal").textContent = formatQ(total);
-      document.getElementById("anticipoTxt").textContent = formatQ(total * 0.60);
-      document.getElementById("saldoTxt").textContent = formatQ(total * 0.40);
+      document.getElementById('outGrandTotal').innerText = formatQ(total);
+      document.getElementById('outAnticipo').innerText = formatQ(total * 0.60);
+      document.getElementById('outSaldo').innerText = formatQ(total * 0.40);
     }
 
-    function addRow() {
-      const tbody = document.getElementById("itemsBody");
-      const tr = createRowElement({
-        cant: 1,
-        title: "Nuevo Equipo / Concepto",
-        desc: "Descripción técnica del equipo o servicio.",
-        price: 0.00
-      });
+    function agregarFilaCotizacion() {
+      const tbody = document.getElementById('quoteItemsBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="qty" contenteditable="true" oninput="recalcularTablaCotizacion()">1</td>
+        <td>
+          <div class="item-title" contenteditable="true">Nuevo Equipo o Servicio</div>
+          <div class="item-desc" contenteditable="true">Descripción técnica del equipo o material adicional.</div>
+        </td>
+        <td class="price" contenteditable="true" oninput="recalcularTablaCotizacion()">Q 0.00</td>
+        <td class="subtotal">Q 0.00</td>
+        <td class="row-action-col no-print"><button class="btn-danger" onclick="eliminarFilaCotizacion(this)" title="Eliminar fila">✕</button></td>
+      `;
       tbody.appendChild(tr);
-      recalc();
+      recalcularTablaCotizacion();
     }
 
-    function removeRow(btn) {
-      btn.closest("tr").remove();
-      recalc();
+    function eliminarFilaCotizacion(btn) {
+      const tbody = document.getElementById('quoteItemsBody');
+      if (tbody.rows.length > 1) {
+        btn.closest('tr').remove();
+        recalcularTablaCotizacion();
+      }
     }
 
-    function resetTemplate() {
-      renderRows(defaultItems);
+    /* GESTIÓN DEL CATÁLOGO */
+    function renderizarCatalogo() {
+      const tbPaneles = document.querySelector('#catPanelesTable tbody');
+      tbPaneles.innerHTML = catalogo.paneles.map((p, idx) => `
+        <tr>
+          <td><input type="text" value="${p.nombre}" onchange="catalogo.paneles[${idx}].nombre = this.value"></td>
+          <td><input type="number" value="${p.watts}" onchange="catalogo.paneles[${idx}].watts = parseFloat(this.value)||0"></td>
+          <td><input type="number" value="${p.precio}" onchange="catalogo.paneles[${idx}].precio = parseFloat(this.value)||0"></td>
+          <td><button class="btn-danger" onclick="eliminarItemCatalogo('paneles', ${idx})">✕</button></td>
+        </tr>
+      `).join('');
+
+      const tbInv = document.querySelector('#catInversoresTable tbody');
+      tbInv.innerHTML = catalogo.inversores.map((inv, idx) => `
+        <tr>
+          <td><input type="text" value="${inv.nombre}" onchange="catalogo.inversores[${idx}].nombre = this.value"></td>
+          <td><input type="number" value="${inv.watts}" onchange="catalogo.inversores[${idx}].watts = parseFloat(this.value)||0"></td>
+          <td><input type="number" value="${inv.precio}" onchange="catalogo.inversores[${idx}].precio = parseFloat(this.value)||0"></td>
+          <td><button class="btn-danger" onclick="eliminarItemCatalogo('inversores', ${idx})">✕</button></td>
+        </tr>
+      `).join('');
+
+      const tbBat = document.querySelector('#catBateriasTable tbody');
+      tbBat.innerHTML = catalogo.baterias.map((b, idx) => `
+        <tr>
+          <td><input type="text" value="${b.nombre}" onchange="catalogo.baterias[${idx}].nombre = this.value"></td>
+          <td><input type="number" step="0.1" value="${b.kwh}" onchange="catalogo.baterias[${idx}].kwh = parseFloat(this.value)||0"></td>
+          <td><input type="number" value="${b.precio}" onchange="catalogo.baterias[${idx}].precio = parseFloat(this.value)||0"></td>
+          <td><button class="btn-danger" onclick="eliminarItemCatalogo('baterias', ${idx})">✕</button></td>
+        </tr>
+      `).join('');
     }
 
-    function sendWhatsApp() {
-      const sistema = document.getElementById("sistemaPropuesto").value;
-      const solar = document.getElementById("potenciaSolar").value;
-      const inversor = document.getElementById("potenciaInversor").value;
-      const banco = document.getElementById("almacenamiento").value;
-      const total = document.getElementById("grandTotal").textContent;
-      const anticipo = document.getElementById("anticipoTxt").textContent;
-
-      const msg = `*COTIZACIÓN FORMAL - SOLAR PRO*%0A` +
-                  `Sistema: ${sistema}%0A` +
-                  `• Potencia Solar: ${solar}%0A` +
-                  `• Inversor: ${inversor}%0A` +
-                  `• Almacenamiento: ${banco}%0A%0A` +
-                  `*INVERSIÓN TOTAL: ${total}*%0A` +
-                  `Anticipo (60%): ${anticipo}%0A` +
-                  `Tel: +502 3430-9939`;
-
-      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    function agregarItemCatalogo(tipo) {
+      if (tipo === 'paneles') {
+        catalogo.paneles.push({ id: 'p_' + Date.now(), nombre: 'Panel Solar Nuevo 550 W', watts: 550, precio: 1100 });
+      } else if (tipo === 'inversores') {
+        catalogo.inversores.push({ id: 'i_' + Date.now(), nombre: 'Inversor Híbrido Nuevo 8,000 W', watts: 8000, precio: 14500, desc: 'Inversor híbrido de onda senoidal pura con MPPT.' });
+      } else if (tipo === 'baterias') {
+        catalogo.baterias.push({ id: 'b_' + Date.now(), nombre: 'Batería Litio 48 V / 100 Ah', kwh: 4.8, precio: 7400, desc: 'Módulo de almacenamiento LiFePO4.' });
+      }
+      renderizarCatalogo();
+      poblarSelectores();
     }
 
-    renderRows(defaultItems);
+    function eliminarItemCatalogo(tipo, idx) {
+      if (catalogo[tipo].length > 1) {
+        catalogo[tipo].splice(idx, 1);
+        renderizarCatalogo();
+        poblarSelectores();
+      }
+    }
+
+    function guardarCatalogo() {
+      localStorage.setItem('solarpro_catalogo_v1', JSON.stringify(catalogo));
+      poblarSelectores();
+      actualizarKpis();
+      alert('Catálogo guardado correctamente.');
+    }
+
+    function restaurarCatalogo() {
+      if (confirm('¿Restaurar los equipos y precios predeterminados de SOLAR PRO?')) {
+        catalogo = JSON.parse(JSON.stringify(CATALOGO_DEFAULT));
+        localStorage.removeItem('solarpro_catalogo_v1');
+        renderizarCatalogo();
+        poblarSelectores();
+        actualizarKpis();
+      }
+    }
+
+    function cargarLogo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('logoContainer').innerHTML = `<img src="${e.target.result}" alt="Logo SOLAR PRO">`;
+        localStorage.setItem('solarpro_custom_logo', e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function imprimirPDF() {
+      recalcularTablaCotizacion();
+      const cliente = document.getElementById('inCliente').value.trim() || 'Cliente';
+      const tituloOrig = document.title;
+      document.title = `Cotizacion_SOLAR_PRO_${cliente.replace(/\s+/g, '_')}`;
+      window.print();
+      document.title = tituloOrig;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLogo = localStorage.getItem('solarpro_custom_logo');
+      if (savedLogo) {
+        document.getElementById('logoContainer').innerHTML = `<img src="${savedLogo}" alt="Logo SOLAR PRO">`;
+      }
+      poblarSelectores();
+      renderizarCatalogo();
+      actualizarKpis();
+      generarCotizacionFormal();
+      cambiarTab('tab-calculadora', document.querySelectorAll('.tab-btn')[0]);
+    });
   </script>
 </body>
 </html>
